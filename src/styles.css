@@ -1,0 +1,108 @@
+/* Arca Linker Button Styles */
+.arca-linker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 999px;
+  border: none !important;
+  background: linear-gradient(to right, #00A294 0%, #5DDAC9 100%) !important;
+  color: white;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  vertical-align: middle;
+  line-height: normal;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  min-width: 36px;
+  height: 18px;
+  outline: none;
+}
+
+.arca-linker-btn .icon {
+  margin: 0;
+}
+
+.arca-linker-btn:hover:not(.no-result) {
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  filter: brightness(1.1);
+}
+
+.arca-linker-btn:active:not(.no-result) {
+  transform: translateY(0) scale(0.95);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.arca-linker-btn.no-result {
+  background: #f1f3f5 !important;
+  color: #adb5bd;
+  box-shadow: none;
+  cursor: help;
+  border: 1px solid #dee2e6 !important;
+  text-shadow: none;
+}
+
+.arca-linker-btn.no-result:hover {
+  background: #e9ecef !important;
+  color: #868e96;
+}
+
+.arca-linker-btn.error-result {
+  background: #fff5f5 !important;
+  color: #fa5252;
+  box-shadow: none;
+  cursor: help;
+  border: 1px solid #ffc9c9 !important;
+  text-shadow: none;
+}
+
+.arca-linker-btn.error-result:hover {
+  background: #ffe3e3 !important;
+  color: #e03131;
+}
+
+/* 나무위키 실검 리스트 내부에서 버튼 위치 조정 및 정렬 */
+.arca-linker-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+/* 검색어 텍스트 영역 (말줄임표 활성화) */
+.arca-linker-container > a {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+/* 나무위키 내부 span 태그들의 고정 너비 해제 및 말줄임 처리 강제 */
+.arca-linker-container span,
+.arca-linker-container b {
+  display: inline-block !important;
+  max-width: none !important; /* 나무위키 자체의 calc(100% - 28px) 등 해제 */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  min-width: 0 !important;
+}
+
+/* 버튼 스타일 보정 */
+.arca-linker-btn {
+  flex-shrink: 0 !important;
+  margin-left: auto !important;
+}
+
+/* 상단 헤더 차단 (안전장치) */
+header .arca-linker-btn,
+[class*="Header"] .arca-linker-btn {
+  display: none !important;
+}

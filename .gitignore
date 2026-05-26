@@ -1,0 +1,12 @@
+# Antigravity CLI 및 임시 파일
+.antigravitycli/
+src.zip
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
